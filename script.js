@@ -498,6 +498,16 @@
     }
   }
 
+  /* ---------------- Pre-select the form topic from service links ---------------- */
+  function initTopicLinks() {
+    const select = $('#cf-topic');
+    if (!select) return;
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest && e.target.closest('[data-topic]');
+      if (link) select.value = link.dataset.topic;
+    });
+  }
+
   /* ---------------- Init ---------------- */
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -506,5 +516,6 @@
   initCv();
   initQuiz();
   initForm();
+  initTopicLinks();
   initDomainRouting();
 })();
